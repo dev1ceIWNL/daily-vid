@@ -1,0 +1,6 @@
+node_modules/
+.models/
+frames/
+final.*.mp4
+mix.*.wav
+preview.png

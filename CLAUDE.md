@@ -1,0 +1,50 @@
+# Cartoon Studio: project memory
+Read this first. It replaces re-explaining the project in chat. Keep it short and current.
+
+## What we make
+Vertical shorts (1080x1920, 30 fps). Goal: 1-2 stories per day. **Spanish is the main channel**, English is second. Separate channel per language.
+Formula: two rivals solve the same problem. The one who looks wrong gets mocked, then wins, and we show the real reason why.
+Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video generator is used.
+
+## Approved style (owner said "100%")
+- Old-school ink cartoon: thick black outlines, flat color, solid black shadows, white gloves, pie-cut heavy-lidded eyes, gold tooth, motion ticks, print grain.
+- Palette is in `engine/engine.js` (RED YEL GRN BLU PNK CRM TAN GRY BRN). Big labels: Chango. Captions: Fredoka, 1-2 words.
+- Characters move at 12 fps, camera stays smooth. New shot about every 2.5 s. Iris wipe only for a change of time or topic, otherwise hard cuts.
+- Dusty boom-bap beat (94 bpm), one narrator, sound effect on every action.
+
+## Characters
+- **Rosa**: tomato cook, yellow apron. Clever, stubborn, looks wrong but is right. Function `tomato`.
+- **Bruno**: bulldog chef, green jacket. Loud, confident, does what "everyone knows". Function `bulldog`.
+- Faces available: angry, smug, happy, shock. (Owner has not yet formally confirmed them as permanent leads.)
+
+## Rules
+- Original characters only. Never MF DOOM, Quasimoto, or another artist's or channel's characters.
+- The explanation must be TRUE. Check the fact before writing the script.
+- Every story needs a new problem, place and joke. YouTube does not pay for repetitive template videos.
+- Text must not cover eyes or faces. Keep key action out of the bottom 300 px (app buttons).
+- Spanish: neutral, understood in Mexico and South America, no slang. **Read `docs/espanol.md` before writing any Spanish**, and log every correction the owner makes there.
+- Hooks matter most. Read `docs/hooks.md` before writing a script.
+- Narration: the owner's OWN VOICE for the first 2 weeks of posting (they also want to practice speech and intonation, so give short, kind, specific delivery notes). See `docs/recording.md`. Free voices are only for drafts.
+- Sound effects and music: Claude makes them in code, new for each episode's actions.
+- Budget: no paid voice yet. ElevenLabs Starter may be considered after the 2-week trial. Do not suggest paying again until the channel earns or the owner asks.
+- Aim for 62-70 seconds: TikTok's rewards program needs over one minute.
+- The owner approves the script before animation and the final video before posting.
+
+## Folder map
+- `docs/` espanol.md (Spanish rules), hooks.md (openings, captions, titles, results), recording.md (voice), ideas.md (idea bank)
+- `engine/` shared drawing code. Improve it here so every episode benefits.
+- `episodes/NNN-name/` script.en.txt, script.es.txt, scene.js, mix.py, voice and timing files, final.<lang>.mp4
+- `tools/` voice_free.py, align.py, preview.sh, build.sh. `setup.sh` installs everything (about a minute, 1 GB, not saved in git).
+- To make an episode, use the `make-episode` skill.
+
+## Saving tokens
+- One session per episode. Do not reread the engine in full: search it for the function needed.
+- Approve the script first (cheap), then preview stills, then one full render.
+- Reuse rooms, props and characters before drawing new ones.
+
+## Status
+- Repository: dev1ceIWNL/daily-vid, **public**. Push to `main`. Never commit passwords, keys, personal data or raw voice recordings without asking the owner.
+- 001-pizza-box: 13 s style test, approved in English. Spanish version made with a free draft voice.
+- To improve: hands cover faces, stiff bodies, no full-body shots with legs, no lip movement.
+- Next: owner brings about 30 ideas (`docs/ideas.md`), goal is one video per day once the accounts exist.
+- Open decisions: channel names, whether the owner also narrates in English.
