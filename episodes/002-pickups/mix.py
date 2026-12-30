@@ -1,6 +1,6 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../tools"))
 from sound import Mix
-M=Mix(sys.argv[1],sys.argv[2],beat_out=[(27.9,31.0),(51.4,52.4)]);f=M.fx
+M=Mix(sys.argv[1],sys.argv[2],beat_out=[(27.9,31.0),(51.4,52.4)],drop=[(32.28,34.2)]);f=M.fx
 for t,p in((.05,300),(.35,240),(.7,330),(1.05,270)):f(t,M.ha(p),.12)
 f(2.12,M.thud(),.6);f(2.3,M.ding(),.14)
 for t in(3.42,7.72,12.0,14.54,19.18,22.4,26.32,29.0,38.84,41.54,44.44,53.04,56.8,60.12,66.28):f(t-.1,M.whoosh(),.2)

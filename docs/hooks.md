@@ -20,6 +20,12 @@ Never promise something the episode does not deliver.
 - One big label per idea (HOYOS, 30 MIN, ¡SOPA!). It pops with a sound.
 - Never cover eyes, mouths or the object being explained.
 
+## Tricks seen in the reference (taquero short, 66 s, 206 words)
+- Every sentence hooks to the previous one: "Pero", "Entonces", "Así que", "Y". No loose fragments.
+- The rival copies the winner without understanding, fails, then goes undercover to find out.
+- Music goes silent just before the reveal (second 46), then comes back. In mix.py: `drop=[(start,end)]`.
+- Last line is a joke that closes the rival's story.
+
 ## Titles for posting
 - Under about 50 characters, readable on its own, leaves the ending open.
 - Different from the first spoken line. Example: "¿Por qué le hizo agujeros a la caja?"

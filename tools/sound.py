@@ -1,15 +1,19 @@
 """Beat + sound effects library. In an episode's mix.py:
    from sound import Mix;  M=Mix(voice,out);  M.fx(t,M.pop(),.3) ... ;  M.done()"""
-import numpy as np,soundfile as sf
+import json,numpy as np,soundfile as sf
 pi=np.pi
 class Mix:
-    def __init__(s,voice,out,bpm=94,beat_out=()):
+    def __init__(s,voice,out,bpm=94,beat_out=(),drop=()):
+        # times are on the scene clock; anchors (if any) move them to the voice. drop = music fully silent, for suspense before a reveal
+        try:A=json.load(open(voice.replace("voice.","timing.").replace(".wav",".json"))).get("anchors")
+        except FileNotFoundError:A=None
+        s.at=(lambda t:float(np.interp(t,[q[1] for q in A],[q[0] for q in A]))) if A else (lambda t:t);beat_out=[(s.at(a),s.at(b)) for a,b in beat_out];s.drop=[(s.at(a),s.at(b)) for a,b in drop]
         s.sr=44100;s.out=out;v,r=sf.read(voice);v=v.mean(1) if v.ndim>1 else v;s.n=int(len(v)*s.sr/r);v=np.interp(np.arange(s.n)/s.sr,np.arange(len(v))/r,v);s.v=v/abs(v).max()
         s.rng=np.random.default_rng(1);s.m=np.zeros(s.n+s.sr*4);s.f=np.zeros(s.n+s.sr*4);s.beat(bpm,beat_out)
     def add(s,b,t,x,g):
         i=max(0,int(t*s.sr))
         if i<len(b):b[i:i+len(x)]+=g*x[:len(b)-i]
-    def fx(s,t,x,g=.3):s.add(s.f,t,x,g)
+    def fx(s,t,x,g=.3):s.add(s.f,s.at(t),x,g)
     def T(s,d):return np.arange(int(d*s.sr))/s.sr
     def w(s,t):return s.rng.standard_normal(len(t))
     def lp(s,x,k):return np.convolve(x,np.ones(k)/k,"same")
@@ -60,5 +64,7 @@ class Mix:
     def sweep(s,up=1):t=s.T(.32);return np.sin(2*pi*(260*t+up*900*t*t))*np.sin(pi*t/.32)
     def broom(s):t=s.T(.3);return s.hp(s.w(t))*np.sin(pi*t/.3)**2*.5
     def done(s):
-        n=s.n;e=np.convolve(abs(s.v),np.ones(4000)/4000,"same");d=1-.5*np.clip(e/.12,0,1);y=s.v*.85+s.m[:n]*.28*d+s.f[:n]*.7*(1-.25*np.clip(e/.12,0,1));k=int(.25*s.sr);y[-k:]*=np.linspace(1,0,k)
+        n=s.n
+        for a,b in s.drop:s.m[int(a*s.sr):int(b*s.sr)]*=.0
+        e=np.convolve(abs(s.v),np.ones(4000)/4000,"same");d=1-.5*np.clip(e/.12,0,1);y=s.v*.85+s.m[:n]*.28*d+s.f[:n]*.7*(1-.25*np.clip(e/.12,0,1));k=int(.25*s.sr);y[-k:]*=np.linspace(1,0,k)
         sf.write(s.out,np.tanh(y*1.1).astype("float32"),s.sr)

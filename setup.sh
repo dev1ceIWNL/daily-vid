@@ -6,4 +6,5 @@ npm i --silent & a=$!; pip install -q --root-user-action=ignore sherpa-onnx soun
 [ -d .models/pylib-tts/sherpa_onnx ] || pip install -q --root-user-action=ignore --target .models/pylib-tts "sherpa-onnx==1.10.46" & c=$!
 get asr-models sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 & d=$!; get tts-models kokoro-en-v0_19 & e=$!
 get tts-models vits-piper-es_MX-claude-high & f=$!
-for p in $a $b $c $d $e $f; do wait $p; done; echo ready
+get tts-models sherpa-onnx-supertonic-3-tts-int8-2026-05-11 & g=$!
+for p in $a $b $c $d $e $f $g; do wait $p; done; echo ready

@@ -24,7 +24,7 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 - Text must not cover eyes or faces. Keep key action out of the bottom 300 px (app buttons).
 - Spanish: neutral, understood in Mexico and South America, no slang, unless the owner asks for Mexican Spanish (002 is Mexican). **Read `docs/espanol.md` before writing any Spanish**, and log every correction the owner makes there.
 - Hooks matter most. Read `docs/hooks.md` before writing a script.
-- Narration: **AI voice only**. The owner decided NOT to record their own voice (2026-12-30), do not suggest it again. It must sound fluid: no long pauses. Target taken from the washer reference video: about 200 words per minute, lively pitch. Always run `tools/tighten.py` on the voice. Final voice not chosen yet.
+- Narration: **AI voice only**. The owner decided NOT to record their own voice (2026-12-30), do not suggest it again. Spanish voice in use: `tools/voice_es.py` (Supertonic 3, voice 5, free), picked because it matches the owner's reference narrator (taquero short, channel Tenía razón): about 186 words/min, almost no pauses, pitch 105-193 Hz. Waiting for the owner's OK. Still to check before posting: full OpenRAIL-M license text.
 - Sound effects and music: Claude makes them in code, new for each episode's actions.
 - Budget: ElevenLabs Starter is under discussion for the final voice (owner asked for options 2026-12-30). Do not buy or sign up for anything.
 - Aim for 62-70 seconds: TikTok's rewards program needs over one minute.
@@ -47,5 +47,5 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 - 001-pizza-box: 13 s style test, approved in English. Spanish version made with a free draft voice.
 - To improve: no lip movement, bodies still a bit stiff.
 - Next: ideas come from the owner's own doubts and thoughts (`docs/ideas.md`), goal is one video per day once the accounts exist.
-- 002-pickups: 68 s, Mexican Spanish only, draft voice. Owner says 85% done, will not post it yet: loves Rosa, Bruno and the retro style, dislikes the voice (too many pauses). Next: new voice.
+- 002-pickups: 68 s, Mexican Spanish only, draft voice. Owner says 85% done, will not post it yet: loves Rosa, Bruno and the retro style, dislikes the voice (too many pauses). Version 2 made with the new voice, waiting for approval.
 - Open decisions: channel names, whether the owner also narrates in English.
