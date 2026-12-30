@@ -30,4 +30,4 @@ Si no hay palabra neutral, se muestra el objeto y se dice "esto".
 
 ## Aprendido del dueño
 Aquí se anota cada corrección que haga: frase original -> frase corregida -> por qué. Revisar antes de cada guion.
-(vacío por ahora)
+- 002: el dueño pidió español **de México** para este video (chamba, jalar, bultos, terracería, camioneta). Preguntar en cada episodio: ¿México o neutral?

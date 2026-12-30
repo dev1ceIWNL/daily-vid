@@ -22,7 +22,7 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 - The explanation must be TRUE. Check the fact before writing the script.
 - Every story needs a new problem, place and joke. YouTube does not pay for repetitive template videos.
 - Text must not cover eyes or faces. Keep key action out of the bottom 300 px (app buttons).
-- Spanish: neutral, understood in Mexico and South America, no slang. **Read `docs/espanol.md` before writing any Spanish**, and log every correction the owner makes there.
+- Spanish: neutral, understood in Mexico and South America, no slang, unless the owner asks for Mexican Spanish (002 is Mexican). **Read `docs/espanol.md` before writing any Spanish**, and log every correction the owner makes there.
 - Hooks matter most. Read `docs/hooks.md` before writing a script.
 - Narration: the owner's OWN VOICE for the first 2 weeks of posting (they also want to practice speech and intonation, so give short, kind, specific delivery notes). See `docs/recording.md`. Free voices are only for drafts.
 - Sound effects and music: Claude makes them in code, new for each episode's actions.
@@ -32,9 +32,9 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 
 ## Folder map
 - `docs/` espanol.md (Spanish rules), hooks.md (openings, captions, titles, results), recording.md (voice), ideas.md (idea bank)
-- `engine/` shared drawing code. Improve it here so every episode benefits.
+- `engine/` shared drawing code: `engine.js` (kitchen, characters, text) and `world.js` (outdoor sets, trucks, full bodies with legs, brick workers, trailers, dust). Set the camera BEFORE placing figures, they turn toward it. Improve it here so every episode benefits.
 - `episodes/NNN-name/` script.en.txt, script.es.txt, scene.js, mix.py, voice and timing files, final.<lang>.mp4
-- `tools/` voice_free.py, align.py, preview.sh, build.sh. `setup.sh` installs everything (about a minute, 1 GB, not saved in git).
+- `tools/` voice_free.py, align.py, preview.sh, build.sh, sound.py (beat + effects library, use it in every new mix.py). `setup.sh` installs everything (about a minute, 1 GB, not saved in git).
 - To make an episode, use the `make-episode` skill.
 
 ## Saving tokens
@@ -45,6 +45,7 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 ## Status
 - Repository: dev1ceIWNL/daily-vid, **public**. Push to `main`. Never commit passwords, keys, personal data or raw voice recordings without asking the owner.
 - 001-pizza-box: 13 s style test, approved in English. Spanish version made with a free draft voice.
-- To improve: hands cover faces, stiff bodies, no full-body shots with legs, no lip movement.
-- Next: owner brings about 30 ideas (`docs/ideas.md`), goal is one video per day once the accounts exist.
+- To improve: no lip movement, bodies still a bit stiff.
+- Next: ideas come from the owner's own doubts and thoughts (`docs/ideas.md`), goal is one video per day once the accounts exist.
+- 002-pickups: 68 s, Mexican Spanish only, draft voice. Waiting for the owner's approval and own-voice recording.
 - Open decisions: channel names, whether the owner also narrates in English.

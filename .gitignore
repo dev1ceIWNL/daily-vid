@@ -4,3 +4,4 @@ frames/
 final.*.mp4
 mix.*.wav
 preview.png
+__pycache__/

@@ -1,4 +1,4 @@
-import{BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x,tr}from'/engine/engine.js';
+import{cloud,BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x,tr}from'/engine/engine.js';
 const HP=[[-.3,.3],[.0,.38],[.3,.3],[-.38,0],[.38,0],[-.3,-.3],[.3,-.3]];
 const BT=[0,1,2,3,4,5,6,7].map(n=>tex(1024,1024,x=>{x.scale(2,2);x.fillStyle=TAN;x.fillRect(0,0,512,512);inkS(x,ell(256,256,158,158),RED,{lw:12});inkS(x,'M150 190C220 150 292 150 362 190L262 380Z',YEL,{lw:12,dx:-10});inkS(x,'M140 200C210 145 302 145 372 200L360 226C300 180 212 180 152 226Z',BRN,{lw:12});dots(x,[[228,246],[290,246]],13);ln(x,'M228 280q31 34 62 0',11);
  for(const[a,b]of HP.slice(0,n)){x.fillStyle=INK;x.beginPath();x.arc(256+a*512,256+b*512,19,0,7);x.fill();for(const q of[.6,2.4,4.2])ln(x,`M${256+a*512+Math.cos(q)*24} ${256+b*512+Math.sin(q)*24}L${256+a*512+Math.cos(q)*36} ${256+b*512+Math.sin(q)*36}`,6)}}));
@@ -21,8 +21,6 @@ const E=room({...PB,wall:BLU,trim:RED,counter:RED,plain:1,seed:80}),cut=new T.Gr
 cut.add(at(box(1.7,.05,1,kf),0,.025,0),at(box(.05,.86,1,kf),-.85,.45,0),at(box(.05,.86,1,kf),.85,.45,0),at(new T.Mesh(new T.PlaneGeometry(1.7,.86),flat('#a5682a')),0,.45,-.49));
 const topS=at(box(1.78,.06,1.02,flat('#f3c477')),0,.9,0);cut.add(topS);const topH=new T.Group();[[-.7,.35],[-.235,.33],[.235,.33],[.7,.35]].forEach(([x,w])=>topH.add(at(box(w,.06,1.02,flat('#f3c477')),x,.9,0)));cut.add(topH);
 const pz=pizza(0),pz2=pizza(1);for(const p of[pz,pz2]){p.rotation.x=.3;p.traverse(c=>c.castShadow=false);cut.add(at(p,0,.24,.02))}
-const cloud=m=>tex(320,320,x=>{const c=[[160,110,70],[95,150,62],[225,150,62],[120,210,62],[200,210,62],[160,165,80]];x.fillStyle=INK;for(const[a,b,r]of c){x.beginPath();x.arc(a,b,r+15,0,7);x.fill()}x.fillStyle='#fff';for(const[a,b,r]of c){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
- for(const s of[-1,1]){x.fillStyle=INK;x.beginPath();x.ellipse(160+s*32,150,14,24,0,0,7);x.fill()}if(m){ln(x,'M100 102L146 128M220 102L174 128',15);ln(x,'M120 215q40-34 80 0',14)}else{inkS(x,'M112 190Q160 210 208 190Q196 250 160 250T112 190Z',RED,{lw:12})}});
 const cM=[cloud(0),cloud(1)],puffs=[...Array(16)].map(()=>{const s=new T.Mesh(new T.PlaneGeometry(.34,.34),flat('#fff',{map:cM[1],alphaTest:.5}));cut.add(s);return s});
 const dropT=tex(128,128,x=>inkS(x,'M64 14C84 50 100 66 100 86A36 34 0 0 1 28 86C28 66 44 50 64 14Z',BLU,{lw:13,dx:-10})),wet=[...Array(9)].map(()=>{const s=new T.Mesh(new T.PlaneGeometry(.12,.12),flat('#fff',{map:dropT,alphaTest:.5}));cut.add(s);return s});
 // characters move "on twos" (12 fps, q); camera stays smooth (t)

@@ -22,7 +22,7 @@ await Promise.all([document.fonts.load('60px L'),document.fonts.load('700 60px F
 // ---- 2D inking helpers: flat fill, solid black crescent shade, fat outline
 const P=s=>typeof s=='string'?new Path2D(s):s;
 const ell=(cx,cy,rx,ry,r=0)=>{const p=new Path2D();p.ellipse(cx,cy,rx,ry,r,0,7);return p};
-function inkS(x,p,fill,o={}){p=P(p);const{lw=22,dx=0,dy=0}=o;x.fillStyle=fill;x.fill(p);if(dx||dy){x.save();x.clip(p);const q=new Path2D();q.rect(-900,-900,3000,3600);q.addPath(p,new DOMMatrix([1,0,0,1,dx,dy]));x.fillStyle=INK;x.fill(q,'evenodd');x.restore()}if(lw){x.lineWidth=lw;x.strokeStyle=INK;x.stroke(p)}}
+function inkS(x,p,fill,o={}){p=P(p);const{lw=22,dx=0,dy=0}=o;x.fillStyle=fill;x.fill(p);if(dx||dy){x.save();x.clip(p);const q=new Path2D();q.rect(-900,-900,9000,9000);q.addPath(p,new DOMMatrix([1,0,0,1,dx,dy]));x.fillStyle=INK;x.fill(q,'evenodd');x.restore()}if(lw){x.lineWidth=lw;x.strokeStyle=INK;x.stroke(p)}}
 function ln(x,d,lw=18,c=INK){x.lineWidth=lw;x.strokeStyle=c;x.stroke(P(d))}
 function dots(x,a,r=8){x.fillStyle=INK;for(const[p,q]of a){x.beginPath();x.arc(p,q,r,0,7);x.fill()}}
 function pie(x,cx,cy,rx,ry,o){ // pie-cut eye with heavy lid
@@ -47,19 +47,20 @@ function tomato(x,f,k){ // Rosa: a tomato with an attitude
  else{teeth(x,'M340 712C440 740 560 720 640 660C640 750 560 790 460 784C400 780 360 760 340 712Z',5,3,340,640);ln(x,'M622 640L664 672',20)}
 }
 function bulldog(x,f,k){ // Bruno: a shoulder-heavy bulldog
- const sh=f=='shock';inkS(x,'M450 700C640 660 860 720 872 900C880 1020 850 1230 850 1230H50C50 1230 20 1020 28 900C40 720 260 660 450 700Z',GRN,{dx:-40,lw:26});
+ const sh=f=='shock',hp=f=='happy';inkS(x,'M450 700C640 660 860 720 872 900C880 1020 850 1230 850 1230H50C50 1230 20 1020 28 900C40 720 260 660 450 700Z',GRN,{dx:-40,lw:26});
  inkS(x,'M330 720L450 1010L570 720Z','#fff',{lw:20});inkS(x,'M330 716L236 800L330 850L300 900L450 1090L450 1000ZM570 716L664 800L570 850L600 900L450 1090L450 1000Z',GRN,{lw:20});dots(x,[[450,1150]],0);inkS(x,ell(450,1160,24,24),YEL,{lw:14});
  const F=GRY;
  inkS(x,'M232 330C150 290 90 330 84 420C82 470 120 480 150 450C176 424 200 410 236 408Z',F,{dx:16,lw:24});inkS(x,'M668 330C750 290 810 330 816 420C818 470 780 480 750 450C724 424 700 410 664 408Z',F,{dx:-22,lw:24});
  inkS(x,'M226 380C226 240 330 200 450 200S674 240 674 380C680 470 720 540 700 640C680 740 560 770 450 770S220 740 200 640C180 540 220 470 226 380Z',F,{dx:-34,lw:26});
  inkS(x,'M262 276C200 250 160 190 196 128C222 84 280 84 306 100C330 34 400 8 450 10S574 34 596 100C628 80 684 88 706 130C738 194 700 250 638 276L640 330H260Z','#fff',{dx:-34,lw:24});ln(x,'M262 276C380 300 520 300 638 276M350 190V240M452 170V246M548 190V240',16);
- const jy=sh?90:0;
- if(sh){inkS(x,`M320 640H580L560 ${830}C520 880 380 880 340 830Z`,INK);inkS(x,ell(450,838,78,36),RED,{lw:12})}
- const lj=sh?800:700;teeth(x,`M322 ${lj}C400 ${lj-28} 500 ${lj-28} 578 ${lj}L566 ${lj+52}C500 ${lj+66} 400 ${lj+66} 334 ${lj+52}Z`,5,1,322,578);
+ if(sh||hp){inkS(x,`M320 640H580L560 ${830}C520 880 380 880 340 830Z`,INK);inkS(x,ell(450,838,78,36),RED,{lw:12})}
+ const lj=sh||hp?800:700;teeth(x,`M322 ${lj}C400 ${lj-28} 500 ${lj-28} 578 ${lj}L566 ${lj+52}C500 ${lj+66} 400 ${lj+66} 334 ${lj+52}Z`,5,1,322,578);
  inkS(x,'M450 560C520 540 640 570 652 650C660 726 560 748 500 716C474 702 456 690 450 676C444 690 426 702 400 716C340 748 240 726 248 650C260 570 380 540 450 560Z','#d9dadd',{dx:-16,dy:-14,lw:24});
  dots(x,[[320,630],[352,660],[310,668],[580,630],[548,660],[590,668]],8);inkS(x,'M376 520C400 500 500 500 524 520C530 570 480 600 450 600S370 570 376 520Z',INK,{lw:10});ln(x,'M412 530C424 522 440 522 452 526',11,'#fff');ln(x,'M450 600V676',18);
  const an=f=='angry',lid=k.blink?.96:an?.36:f=='smug'?.46:0;
  if(sh){for(const s of[-1,1]){inkS(x,ell(450+s*106,400,100,124),'#fff',{lw:24});dots(x,[[450+s*96,412]],15);ln(x,`M${450+s*60} 505L${450+s*40} 520`,10)}ln(x,'M270 250L356 226M630 250L544 226',30)}
+ else if(hp){ln(x,'M272 462C282 372 400 372 410 462M490 462C500 372 618 372 628 462',26)}
+ else if(f=='sad'){pie(x,346,440,72,84,{lx:4,ly:26,lid:.36,tilt:-.34,skin:F});pie(x,554,440,72,84,{lx:-4,ly:26,lid:.36,tilt:.34,skin:F});ln(x,'M262 372L398 318M638 372L502 318',34)}
  else{pie(x,346,440,72,84,{lx:8,ly:14,lid,tilt:an?.32:.05,skin:F});pie(x,554,440,72,84,{lx:-8,ly:14,lid,tilt:an?-.32:-.05,skin:F});if(an||f=='smug')ln(x,an?'M250 350L410 404M650 350L490 404':'M262 350L402 372M638 322L500 352',34);ln(x,'M440 380V416M462 380V416',12)}
 }
 function character(fn){const t=tex(1350,1800,()=>{}),m=new T.Mesh(new T.PlaneGeometry(1.7,2.267),flat('#fff',{map:t,transparent:true,alphaTest:.3}));
@@ -80,6 +81,9 @@ function room(p){const S=new T.Scene();S.background=new T.Color(p.wall);const L=
  S.add(at(box(6,1,1.3,p.counter),0,.5,.1));S.add(at(box(6.1,.09,1.45,p.top),0,1.0,.1));
  if(!p.plain){const s=p.side;S.add(at(box(1.5,.08,.35,p.trim),-1.55*s,2.62,-1.95));[RED,YEL,GRN].forEach((q,i)=>{const c=[RED,YEL,GRN,BLU][(i+(s<0?1:0))%4];S.add(at(solid(new T.CylinderGeometry(.11,.12,.32,20),c),(-2.0+i*.4)*s,2.83,-1.93));S.add(at(solid(new T.CylinderGeometry(.07,.07,.08,16),'#fff'),(-2.0+i*.4)*s,3.05,-1.93))})}
  return S}
+// steam/dust puff with a face: cloud(0) happy, cloud(1) angry
+const cloud=m=>tex(320,320,x=>{const c=[[160,110,70],[95,150,62],[225,150,62],[120,210,62],[200,210,62],[160,165,80]];x.fillStyle=INK;for(const[a,b,r]of c){x.beginPath();x.arc(a,b,r+15,0,7);x.fill()}x.fillStyle='#fff';for(const[a,b,r]of c){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+ for(const s of[-1,1]){x.fillStyle=INK;x.beginPath();x.ellipse(160+s*32,150,14,24,0,0,7);x.fill()}if(m){ln(x,'M100 102L146 128M220 102L174 128',15);ln(x,'M120 215q40-34 80 0',14)}else{inkS(x,'M112 190Q160 210 208 190Q196 250 160 250T112 190Z',RED,{lw:12})}});
 // ---- overlay drawing
 const o=document.getElementById('o'),x=o.getContext('2d');x.lineJoin=x.lineCap='round';
 const pr=v=>{const q=v.clone().project(cam),d=v.clone().applyMatrix4(cam.matrixWorldInverse).z;return{x:(q.x+1)*W/2,y:(1-q.y)*H/2,u:H/2/Math.tan(cam.fov*Math.PI/360)/-d}};
@@ -95,7 +99,7 @@ function word(s,cx,cy,size,col,k,rot=0,n=0){if(k<=0)return;x.save();x.translate(
 function burst(cx,cy,r,k,col,n){if(k<=0)return;x.save();x.translate(cx,cy);x.rotate((n%2)*.04);x.scale(k,k);const p=new Path2D();for(let i=0;i<30;i++){const a=i/30*6.283,q=i%2?r*.72:r*(1+.12*rnd(i));p.lineTo(Math.cos(a)*q*1.5,Math.sin(a)*q*.85)}p.closePath();inkS(x,p,col,{lw:22,dx:-14,dy:-14});x.restore()}
 function check(cx,cy,k){if(k<=0)return;x.save();x.translate(cx,cy);x.scale(k,k);for(const[w,c]of[[58,INK],[28,GRN]])ln(x,'M-45 0L-10 40L60 -50',w,c);x.restore()}
 const tm=await(await fetch(`/${EP}/timing.${LANG}.json`)).json();
-const caps=[];{const w=tm.words;for(let i=0;i<w.length;){let n=1;if(w[i+1]&&!/[.,?!]$/.test(w[i][1])&&(w[i][1]+w[i+1][1]).length<11)n=2;caps.push([w[i][0],w.slice(i,i+n).map(q=>q[1]).join(' ').replace(/[.,]/g,'').toLowerCase()]);i+=n}}
+const caps=[];{const w=tm.words;for(let i=0;i<w.length;){let n=1;if(w[i+1]&&!/[.,?!]$/.test(w[i][1])&&(w[i][1]+w[i+1][1]).length<11)n=2;caps.push([w[i][0],w.slice(i,i+n).map(q=>q[1]).join(' ').replace(/[.,:]/g,'').split(' ').map(q=>/\d/.test(q)?q:q.toLowerCase()).join(' ')]);i+=n}}
 const look=(p,q,sx=0,sy=0)=>{cam.position.set(p[0]+sx,p[1]+sy,p[2]);cam.lookAt(q[0]+sx*.6,q[1]+sy*.6,q[2]);cam.updateMatrixWorld()};
 const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 const go=S=>{R.render(S,cam);x.drawImage(R.domElement,0,0,W,H)};
@@ -113,4 +117,4 @@ function run({shot,hud,cuts,iris,capY}){const FD=.2;cuts=cuts.map(unwarp);
   if(c){const k=(t-c)/FD,keep=document.createElement('canvas');keep.width=W;keep.height=H;keep.getContext('2d').drawImage(o,0,0);shot(c-.02);x.save();const p=new Path2D();p.arc(540,980,Math.max(1,k*k*1250),0,7);ln(x,p,60);x.clip(p);x.drawImage(keep,0,0);x.restore()}
   x.drawImage(grain[n%3],0,0);hud(t,n);caption(rt);return o.toDataURL('image/jpeg',.95)};
  window.ready=1}
-export{BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x};
+export{BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x,cloud};
