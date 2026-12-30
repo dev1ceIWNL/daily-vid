@@ -1,3 +1,5 @@
+> NOT IN USE: the owner decided on 2026-12-30 not to record their own voice. Kept only for reference.
+
 # Recording the narration (owner's own voice)
 - Phone voice recorder, highest quality. Phone 15-20 cm from the mouth, slightly to the side.
 - Small room with clothes, curtains or a bed. Fan, TV and notifications off.
