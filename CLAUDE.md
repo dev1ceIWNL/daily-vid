@@ -46,7 +46,7 @@ Rendered by code (Three.js 3D rooms + flat inked 2D characters). No AI video gen
 ## Status
 - Repository: dev1ceIWNL/daily-vid, **public**. Push to `main`. Never commit passwords, keys, personal data or raw voice recordings without asking the owner.
 - 001-pizza-box: 13 s style test, approved in English. Spanish version made with a free draft voice.
-- To improve: no lip movement, bodies still a bit stiff.
+- Added in 002 v3: moving mouths by mood, `talk()` lip sync to the voice when a character says the line, squash and stretch, big uppercase captions, crowd extras (cone, bucket, brick workers). To improve: Bruno's open mouth is partly hidden by his muzzle.
 - Next: ideas come from the owner's own doubts and thoughts (`docs/ideas.md`), goal is one video per day once the accounts exist.
-- 002-pickups: 68 s, Mexican Spanish only, draft voice. Owner says 85% done, will not post it yet: loves Rosa, Bruno and the retro style, dislikes the voice (too many pauses). Version 2 made with the new voice, waiting for approval.
+- 002-pickups: version 3 (64 s, Mexican Spanish, free voice). Waiting for the owner's approval.
 - Open decisions: channel names, whether the owner also narrates in English.

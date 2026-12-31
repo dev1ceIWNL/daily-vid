@@ -42,19 +42,21 @@ function tomato(x,f,k){ // Rosa: a tomato with an attitude
  if(f=='happy'){ln(x,'M252 540C262 440 372 440 382 540M518 540C528 440 638 440 648 540',26)}
  else{pie(x,338,510,84,112,{lx:12,ly:20,lid,tilt:an?.3:.04,skin:RED});pie(x,562,510,84,112,{lx:-12,ly:20,lid,tilt:an?-.3:-.04,skin:RED})}
  if(an)ln(x,'M226 380L400 440M674 380L500 440',34);
+ if(k.open!=null&&(an||f=='happy')){const y=an?680:640,s=an?.75+.5*k.open:.42+.62*k.open;x.save();x.translate(0,y);x.scale(1,s);x.translate(0,-y)}
  if(an)teeth(x,'M300 690C390 660 510 660 600 690L580 780C500 796 400 796 320 780Z',6,4,300,600,732);
  else if(f=='happy'){inkS(x,'M250 640C370 690 530 690 650 640C640 780 560 836 450 836S260 780 250 640Z',INK);x.save();x.clip(P('M250 640C370 690 530 690 650 640C640 780 560 836 450 836S260 780 250 640Z'));inkS(x,ell(450,846,120,66),PNK,{lw:12});x.restore();teeth(x,'M268 650C370 690 530 690 632 650L618 716C540 740 360 740 282 716Z',6,4,268,632);ln(x,'M232 620L262 655M668 620L638 655',20)}
  else{teeth(x,'M340 712C440 740 560 720 640 660C640 750 560 790 460 784C400 780 360 760 340 712Z',5,3,340,640);ln(x,'M622 640L664 672',20)}
+ if(k.open!=null&&(an||f=='happy'))x.restore();
 }
 function bulldog(x,f,k){ // Bruno: a shoulder-heavy bulldog
- const sh=f=='shock',hp=f=='happy';inkS(x,'M450 700C640 660 860 720 872 900C880 1020 850 1230 850 1230H50C50 1230 20 1020 28 900C40 720 260 660 450 700Z',GRN,{dx:-40,lw:26});
+ const sh=f=='shock',hp=f=='happy',o=k.open??(sh||hp?1:0);inkS(x,'M450 700C640 660 860 720 872 900C880 1020 850 1230 850 1230H50C50 1230 20 1020 28 900C40 720 260 660 450 700Z',GRN,{dx:-40,lw:26});
  inkS(x,'M330 720L450 1010L570 720Z','#fff',{lw:20});inkS(x,'M330 716L236 800L330 850L300 900L450 1090L450 1000ZM570 716L664 800L570 850L600 900L450 1090L450 1000Z',GRN,{lw:20});dots(x,[[450,1150]],0);inkS(x,ell(450,1160,24,24),YEL,{lw:14});
  const F=GRY;
  inkS(x,'M232 330C150 290 90 330 84 420C82 470 120 480 150 450C176 424 200 410 236 408Z',F,{dx:16,lw:24});inkS(x,'M668 330C750 290 810 330 816 420C818 470 780 480 750 450C724 424 700 410 664 408Z',F,{dx:-22,lw:24});
  inkS(x,'M226 380C226 240 330 200 450 200S674 240 674 380C680 470 720 540 700 640C680 740 560 770 450 770S220 740 200 640C180 540 220 470 226 380Z',F,{dx:-34,lw:26});
  inkS(x,'M262 276C200 250 160 190 196 128C222 84 280 84 306 100C330 34 400 8 450 10S574 34 596 100C628 80 684 88 706 130C738 194 700 250 638 276L640 330H260Z','#fff',{dx:-34,lw:24});ln(x,'M262 276C380 300 520 300 638 276M350 190V240M452 170V246M548 190V240',16);
- if(sh||hp){inkS(x,`M320 640H580L560 ${830}C520 880 380 880 340 830Z`,INK);inkS(x,ell(450,838,78,36),RED,{lw:12})}
- const lj=sh||hp?800:700;teeth(x,`M322 ${lj}C400 ${lj-28} 500 ${lj-28} 578 ${lj}L566 ${lj+52}C500 ${lj+66} 400 ${lj+66} 334 ${lj+52}Z`,5,1,322,578);
+ if(o>.06){const m=730+100*o;inkS(x,`M320 640H580L560 ${m}C520 ${m+50} 380 ${m+50} 340 ${m}Z`,INK);if(o>.4)inkS(x,ell(450,m+8,78,36*o),RED,{lw:12})}
+ const lj=700+100*o;teeth(x,`M322 ${lj}C400 ${lj-28} 500 ${lj-28} 578 ${lj}L566 ${lj+52}C500 ${lj+66} 400 ${lj+66} 334 ${lj+52}Z`,5,1,322,578);
  inkS(x,'M450 560C520 540 640 570 652 650C660 726 560 748 500 716C474 702 456 690 450 676C444 690 426 702 400 716C340 748 240 726 248 650C260 570 380 540 450 560Z','#d9dadd',{dx:-16,dy:-14,lw:24});
  dots(x,[[320,630],[352,660],[310,668],[580,630],[548,660],[590,668]],8);inkS(x,'M376 520C400 500 500 500 524 520C530 570 480 600 450 600S370 570 376 520Z',INK,{lw:10});ln(x,'M412 530C424 522 440 522 452 526',11,'#fff');ln(x,'M450 600V676',18);
  const an=f=='angry',lid=k.blink?.96:an?.36:f=='smug'?.46:0;
@@ -110,11 +112,12 @@ const grain=[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=W;c
 // run({shot(t), hud(t,n), cuts:[times], iris:[times], capY(t)}) wires an episode to the renderer
 // Scenes are written on the English clock. timing.es.json has anchors [[es,en],...] and the scene is stretched to fit the Spanish voice.
 const AN=tm.anchors||[[0,0],[1,1]],interp=(v,a,b)=>{let i=0;while(i<AN.length-2&&v>=AN[i+1][a])i++;const p=AN[i],q=AN[i+1];return p[b]+(v-p[a])*(q[b]-p[b])/(q[a]-p[a])},warp=t=>interp(t,0,1),unwarp=t=>interp(t,1,0);
+let RT=0;const talk=()=>{const m=tm.mouth||[],i=Math.floor(RT*12+1e-6);return(m[i]||0)}; // how open a speaking mouth is right now, 0-1, from the voice
 function run({shot,hud,cuts,iris,capY}){const FD=.2;cuts=cuts.map(unwarp);
- const caption=t=>{let c='';const cu=Math.max(0,...cuts.filter(q=>t>=q));for(const q of caps)if(t>=q[0]-.03)c=q[0]>=cu-.15?q[1]:'';if(t<tm.dur-.25&&c){x.font='700 82px F';x.textAlign='center';x.textBaseline='middle';x.lineWidth=26;x.strokeStyle=INK;const cy=capY(warp(t));x.strokeText(c,540,cy);x.fillStyle='#fff';x.fillText(c,540,cy)}};
+ const caption=t=>{let c='';const cu=Math.max(0,...cuts.filter(q=>t>=q));for(const q of caps)if(t>=q[0]-.03)c=q[0]>=cu-.15?q[1]:'';if(t<tm.dur-.25&&c){c=c.toUpperCase();x.save();x.font='700 124px F';x.textAlign='center';x.textBaseline='middle';x.lineWidth=40;x.strokeStyle=INK;const q=caps.findLast(q=>t>=q[0]-.03),k=Math.min(1,940/x.measureText(c).width)*(1+.14*(1-cl((t-q[0]+.03)/.1)));x.translate(540,capY(warp(t)));x.scale(k,k);x.strokeText(c,0,5);x.fillStyle=/\d/.test(c)?YEL:'#fff';x.fillText(c,0,0);x.restore()}};
  window.duration=tm.dur;
- window.frame=rt=>{const t=warp(rt);x.globalAlpha=1;const n=Math.floor(t*12+1e-6);shot(t);const c=iris.find(c=>t>=c&&t<c+FD);
+ window.frame=rt=>{RT=rt;const t=warp(rt);x.globalAlpha=1;const n=Math.floor(t*12+1e-6);shot(t);const c=iris.find(c=>t>=c&&t<c+FD);
   if(c){const k=(t-c)/FD,keep=document.createElement('canvas');keep.width=W;keep.height=H;keep.getContext('2d').drawImage(o,0,0);shot(c-.02);x.save();const p=new Path2D();p.arc(540,980,Math.max(1,k*k*1250),0,7);ln(x,p,60);x.clip(p);x.drawImage(keep,0,0);x.restore()}
   x.drawImage(grain[n%3],0,0);hud(t,n);caption(rt);return o.toDataURL('image/jpeg',.95)};
  window.ready=1}
-export{BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x,cloud};
+export{BLU,BRN,CRM,GRN,GRY,H,INK,P,PNK,RED,T,TAN,V,W,YEL,arm,at,box,bulldog,burst,cam,caps,character,check,cl,dots,ell,flat,glove,go,hull,inkS,lerp,ln,look,mat,mix,pie,pop,pr,rnd,room,run,sm,solid,sq,star,swoosh,teeth,tex,ticks,tm,tomato,word,x,cloud,talk};
